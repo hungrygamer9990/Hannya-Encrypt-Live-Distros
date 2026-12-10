@@ -5,6 +5,7 @@ without reformatting. It shrinks the filesystem by only what the LUKS2 header ne
 (32 MiB by default), then runs `cryptsetup reencrypt --encrypt`.
 
 Everything runs locally. There is no network code, telemetry or update check.
+![Hannya encrypting a partition](Screenshot_20261210_170238.png)
 
 ## Files
 
