@@ -1,0 +1,10 @@
+#!/bin/sh
+# Hannya launcher. Runs the GUI as you; the encryption backend asks for
+# admin rights through polkit only when you press Encrypt.
+DIR="$(dirname "$(readlink -f "$0")")"
+for t in python3 lsblk btrfs cryptsetup; do
+  command -v "$t" >/dev/null 2>&1 || { echo "hannya: missing '$t'" >&2; exit 1; }
+done
+python3 -c 'import gi; gi.require_version("Gtk","4.0"); gi.require_version("Adw","1")' 2>/dev/null || {
+  echo "hannya: needs python-gobject, gtk4 and libadwaita" >&2; exit 1; }
+exec python3 -I "$DIR/hannya.py" "$@"
