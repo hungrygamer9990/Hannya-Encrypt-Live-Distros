@@ -1,5 +1,5 @@
 # Hannya
-
+Forget to install luks into your install again? Use Hannya to encrypt a live operating system with no usb and no loss of files. 
 Encrypts an existing **btrfs** partition **in place** with **LUKS2, AES-256-XTS**,
 without reformatting. It shrinks the filesystem by only what the LUKS2 header needs
 (32 MiB by default), then runs `cryptsetup reencrypt --encrypt`.
